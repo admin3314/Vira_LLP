@@ -14,7 +14,7 @@
 <p align="center">
   **A lightweight, addressable and packet-based communication protocol for SX1278 LoRa modules.**
   <br>
-  Designed to simplify reliable device-to-device communication in Arduino projects.
+  Designed to simplify structured device-to-device communication in Arduino projects.
 </p>
 
 <p align="center">
@@ -199,6 +199,9 @@ The following connection is used by the included Arduino UNO examples.
 - Check the logic-level requirements of your microcontroller.
 - Keep radio power and ground connections stable.
 - Use appropriate decoupling near the radio module.
+- When using a 5V microcontroller such as Arduino UNO, use appropriate 3.3V logic-level shifting for signals going from the MCU to the SX1278 module.
+- The SCK, MOSI, CS/NSS and RESET signals must not exceed the SX1278 input voltage limits.
+- Do not connect 5V logic signals directly to the SX1278 module.
 
 Incorrect power supply or voltage levels can cause initialization failures, unstable communication or permanent hardware damage.
 
@@ -592,7 +595,7 @@ Sends a packet with an explicitly selected type and byte payload.
 
 Returns `false` if the payload exceeds the maximum size, the data pointer is invalid for a non-zero length, or the radio transmission fails.
 
-The radio driver does not transmit zero-length payloads.
+The advanced packet API supports zero-length payloads. The text-message overload requires a payload between 1 and 32 bytes.
 
 ### `available()`
 
@@ -714,7 +717,7 @@ uint32_t getSessionID();
 
 | Function | Description |
 |---|---|
-| `getLastSentPacketID()` | Returns the packet ID assigned to the most recently constructed outgoing packet |
+| `getLastSentPacketID()` | Returns the packet ID of the last unicast packet stored in the retry buffer. |
 | `getSessionID()` | Returns the local session ID |
 
 ### Manual retransmission
@@ -845,6 +848,7 @@ The duplicate comparison uses:
 - Session ID
 - Source device ID
 - Packet type
+- Duplicate detection is applied to unicast packets. Broadcast packets bypass duplicate filtering and are accepted each time they pass packet validation.
 
 If a matching packet is received again, it is treated as a duplicate and is not delivered as a new packet.
 
