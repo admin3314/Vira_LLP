@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">Vira_LLP — LoRa Link Protocol</title>
+<desc id="desc">A dark technical banner showing a LoRa radio link between two nodes.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#0b1c2e"/><stop offset="1" stop-color="#102c3b"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#25d6c5"/><stop offset="1" stop-color="#4ca8ff"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#1ac9c2" stop-opacity=".24"/><stop offset="1" stop-color="#1ac9c2" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#8bd8ed" stroke-opacity=".08" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+<rect width="1600" height="520" rx="28" fill="url(#grid)"/>
+<circle cx="1280" cy="220" r="360" fill="url(#glow)"/>
+<path d="M0 430 C260 360 420 520 720 430 S1210 340 1600 420" fill="none" stroke="#38c9d0" stroke-opacity=".16" stroke-width="2"/>
+<g opacity=".24" stroke="#55c9e8" fill="none"><path d="M1120 80h360M1180 110h300M1240 140h240"/><circle cx="1400" cy="110" r="95"/><circle cx="1400" cy="110" r="130"/></g>
+<g transform="translate(1040 175)" stroke="url(#accent)" stroke-width="5" fill="none" stroke-linecap="round">
+  <path d="M0 75h110m-55-55v55m-30-32a43 43 0 0 1 60 0m-83-22a76 76 0 0 1 106 0"/>
+  <path d="M300 75h110m-55-55v55m-30-32a43 43 0 0 1 60 0m-83-22a76 76 0 0 1 106 0"/>
+  <path d="M125 75h160" stroke-dasharray="9 13"/><circle cx="205" cy="75" r="8" fill="#35d8cb" stroke="none"/><path d="M180 54l25 21-25 21" stroke-width="4"/>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="105" y="115" fill="#66e4dc" font-size="25" font-weight="700" letter-spacing="7">VIRAMEDAR • OPEN SOURCE</text>
+  <text x="100" y="245" fill="#f3f8fc" font-size="100" font-weight="800" letter-spacing="-3">Vira_LLP</text>
+  <rect x="104" y="278" width="540" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="105" y="340" fill="#b9d1df" font-size="35" font-weight="500">LoRa Link Protocol</text>
+  <text x="105" y="397" fill="#8da9bb" font-size="23">Addressed packets • CRC validation • ACK • Broadcast</text>
+  <g transform="translate(105 445)" font-size="18" font-weight="700">
+    <rect width="132" height="38" rx="19" fill="#12394a" stroke="#2bd3c7" stroke-opacity=".8"/><text x="66" y="25" text-anchor="middle" fill="#8ff5e8">VERSION 1.0.0</text>
+    <rect x="148" width="132" height="38" rx="19" fill="#12394a" stroke="#4ca8ff" stroke-opacity=".8"/><text x="214" y="25" text-anchor="middle" fill="#b9ddff">SX1278</text>
+    <rect x="296" width="132" height="38" rx="19" fill="#12394a" stroke="#4ca8ff" stroke-opacity=".8"/><text x="362" y="25" text-anchor="middle" fill="#b9ddff">ARDUINO</text>
+  </g>
+</g>
+<g transform="translate(1370 370)" fill="none" stroke="#49cfc8" stroke-opacity=".5" stroke-width="2">
+ <path d="M0 0h110v80H0zM18 18h74M18 34h74M18 50h48"/><circle cx="91" cy="64" r="4" fill="#49cfc8"/>
+</g>
+</svg>

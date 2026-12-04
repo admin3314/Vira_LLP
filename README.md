@@ -1,38 +1,81 @@
-# Vira_LLP
+<!-- Vira_LLP README -->
 
-**Vira_LLP** is a lightweight LoRa Link Protocol library for SX1278-based modules such as the RA-01. It provides addressed packets, CRC validation, session identification, automatic acknowledgements for unicast DATA packets, broadcast transmission, and manual packet retransmission.
+<p align="center">
+  <img src="assets/Vira_LLP_Banner.svg" alt="Vira_LLP — LoRa Link Protocol" width="100%">
+</p>
 
-- **Release:** 1.0.0
-- **Protocol version:** 2
-- **Radio:** SX1278 / RA-01
-- **Default example frequency:** 433 MHz
-- **Maximum payload:** 32 bytes per packet
-- **Hardware tested:** Arduino UNO (ATmega328P), two-node tests
-- **ESP8266 / ESP32:** architecture-neutral Arduino code is used, but these boards have not yet been hardware-tested with this release.
+<p align="center">
+  <a href="https://github.com/admin3314/Vira_LLP/releases"><img src="https://img.shields.io/github/v/release/admin3314/Vira_LLP?style=for-the-badge&color=16b8aa" alt="Latest release"></a>
+  <a href="https://github.com/admin3314/Vira_LLP/blob/main/LICENSE"><img src="https://img.shields.io/github/license/admin3314/Vira_LLP?style=for-the-badge&color=3977b8" alt="MIT License"></a>
+  <a href="https://www.arduino.cc/"><img src="https://img.shields.io/badge/Arduino-compatible-00979D?style=for-the-badge&logo=arduino&logoColor=white" alt="Arduino compatible"></a>
+  <a href="https://github.com/admin3314/Vira_LLP"><img src="https://img.shields.io/badge/Radio-SX1278%20%2F%20RA--01-263b53?style=for-the-badge" alt="SX1278 radio"></a>
+</p>
+
+<p align="center">
+  <strong>A lightweight, packet-based LoRa communication library for SX1278 modules.</strong><br>
+  Addressed communication, CRC validation, session-aware packet tracking, automatic ACK, broadcast and retransmission.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#hardware-connection">Hardware</a> •
+  <a href="#quick-start">Quick start</a> •
+  <a href="#examples">Examples</a> •
+  <a href="#protocol-notes">Protocol</a>
+</p>
+
+---
+
+## At a glance
+
+| Item | Details |
+|---|---|
+| Library release | **1.0.0** |
+| Protocol version | **2** |
+| Radio modules | SX1278 / RA-01 |
+| Example frequency | 433 MHz |
+| Maximum payload | 32 bytes per packet |
+| Tested hardware | Two Arduino UNO (ATmega328P) nodes |
+| ESP8266 / ESP32 | Hardware verification pending |
 
 ## Features
 
-- Configurable CS, RESET, and DIO0 pins
-- Unicast packets with source and destination IDs
-- Broadcast using `VIRA_BROADCAST`
-- CRC-16 packet validation
-- 32-bit session ID to distinguish packets from different sender sessions
-- Automatic ACK for unicast `LLP_DATA` packets
-- Duplicate packet detection during the receiver's current runtime session
-- Access to packet ID, session ID, RSSI, SNR, packet type, and payload
-- Manual retransmission using `resendLastPacket()`
-- Basic and advanced transmitter/receiver examples
+- **Node addressing** — unicast packets with source and destination IDs.
+- **Broadcast** — send to every listening node with `VIRA_BROADCAST`.
+- **CRC-16 validation** — detect corrupted packets.
+- **Session identification** — 32-bit session ID distinguishes packets from different sender sessions.
+- **Automatic ACK** — unicast `LLP_DATA` packets are acknowledged by the receiver.
+- **Duplicate detection** — prevents repeated processing during the receiver's current runtime session.
+- **Packet visibility** — access packet ID, session ID, type, payload, RSSI, SNR and CRC status.
+- **Manual retry** — retransmit the last stored packet with `resendLastPacket()`.
+- **Two API levels** — simple text messaging and advanced packet-level communication.
+
+## How communication works
+
+The library adds a lightweight link layer above the SX1278 radio. For unicast DATA, the receiver sends an acknowledgement containing the sender session ID and packet ID. Broadcast packets do not use ACK.
+
+```mermaid
+flowchart LR
+    A["Node 1<br/>Transmitter"] -->|"DATA · ID + Session"| B["Node 2<br/>Receiver"]
+    B -->|"ACK · matching ID + Session"| A
+    C["Broadcast sender"] -.->|"Broadcast · no ACK"| D["Listening nodes"]
+```
 
 ## Installation
 
-1. Download this repository as a ZIP file, or clone it into your Arduino libraries directory.
-2. If installing from a ZIP, use **Sketch → Include Library → Add .ZIP Library...** in Arduino IDE.
-3. Restart the Arduino IDE if the library does not appear.
-4. Open an example from **File → Examples → Vira_LLP**.
+### Arduino IDE
+
+1. Download the repository as a ZIP from GitHub.
+2. In Arduino IDE, select **Sketch → Include Library → Add .ZIP Library...**.
+3. Choose the downloaded ZIP file.
+4. Open **File → Examples → Vira_LLP**.
+
+You can also clone this repository into your Arduino libraries directory.
 
 ## Hardware connection
 
-The examples use the following pin assignment:
+The included examples use an SX1278 / RA-01 module at 433 MHz with an Arduino UNO:
 
 | SX1278 / RA-01 | Arduino UNO |
 |---|---:|
@@ -45,11 +88,13 @@ The examples use the following pin assignment:
 | VCC | 3.3V |
 | GND | GND |
 
-The SX1278 is a **3.3V device**. Use a suitable regulated 3.3V supply and ensure signal-level compatibility with your board. Do not connect the module to 5V power.
+> **Power and voltage:** SX1278 is a 3.3V device. Use a suitable regulated 3.3V supply and ensure signal-level compatibility with your board. Never connect the module to 5V power.
 
-The CS, RESET, and DIO0 pins can be changed in the sketch using `setPins(cs, reset, dio0)`. SPI pins are provided by the selected board's hardware SPI interface.
+Change CS, RESET and DIO0 in your sketch with `setPins(cs, reset, dio0)`. SPI pins are provided by the selected board's hardware SPI interface.
 
-## Quick start: transmitter
+## Quick start
+
+### Transmitter
 
 ```cpp
 #include <Vira_LLP.h>
@@ -76,9 +121,7 @@ void loop() {
 }
 ```
 
-A successful return from `send()` indicates that the radio transmission completed successfully. It does **not** by itself confirm that the remote node received the message. For delivery confirmation, use the advanced API and check the ACK, as demonstrated in `02_Advanced`.
-
-## Quick start: receiver
+### Receiver
 
 ```cpp
 #include <Vira_LLP.h>
@@ -111,30 +154,48 @@ void loop() {
 }
 ```
 
-The simple `receive(String&, uint8_t&)` overload is intended for `LLP_DATA` text messages. Use `ViraPacket` to inspect other packet types and binary payloads.
+> **Important:** A successful return from `send()` confirms that the radio transmission completed. It does **not** confirm remote delivery. For delivery confirmation, use the advanced API and check the ACK.
+
+The simple `receive(String&, uint8_t&)` overload is intended for `LLP_DATA` text messages. Use `ViraPacket` for other packet types and binary payloads.
 
 ## Advanced API
 
-The advanced API sends a packet with an explicit type and byte payload:
+Send a packet with an explicit type and byte payload:
 
 ```cpp
 uint8_t payload[] = {0x10, 0x20, 0x30};
 lora.send(2, LLP_DATA, payload, sizeof(payload));
 ```
 
-Receive packet fields with:
+Receive and inspect packet fields:
 
 ```cpp
 ViraPacket packet;
 
 if (lora.available() && lora.receive(packet)) {
-    // Inspect packet.source, packet.destination, packet.sessionID,
-    // packet.packetID, packet.type, packet.length, packet.data,
-    // packet.crcOK, packet.rssi, and packet.snr.
+    // packet.source
+    // packet.destination
+    // packet.sessionID
+    // packet.packetID
+    // packet.type
+    // packet.length
+    // packet.data
+    // packet.crcOK
+    // packet.rssi
+    // packet.snr
 }
 ```
 
 For unicast `LLP_DATA`, the library sends an ACK automatically when the receiver processes the packet. The advanced transmitter example demonstrates matching the ACK to the sent session ID and packet ID, waiting for a response, and retrying the last packet. Broadcast packets do not use ACKs and are not stored as the retry packet.
+
+## Examples
+
+| Example | What it demonstrates |
+|---|---|
+| `01_Basic/BasicTransmitter` + `BasicReceiver` | Simple text messaging, sender ID, RSSI and SNR |
+| `02_Advanced/AdvancedTransmitter` + `AdvancedReceiver` | Packet fields, ACK matching, retry and CRC status |
+
+See [examples/README.md](examples/README.md) for upload instructions and details.
 
 ## Protocol notes
 
@@ -142,30 +203,29 @@ For unicast `LLP_DATA`, the library sends an ACK automatically when the receiver
 - `VIRA_MAX_DATA` is 32 bytes.
 - `VIRA_BROADCAST` is `255`.
 - Session IDs are generated from runtime values to distinguish sender sessions. They are not cryptographically secure and are not guaranteed to be globally unique.
-- Duplicate detection is held in RAM. It does not persist across a receiver reset.
-- Radio frequency and regional transmission rules must be appropriate for the user's location and hardware.
+- Duplicate detection is held in RAM and does not persist across a receiver reset.
+- Radio frequency and regional transmission rules must be appropriate for your location and hardware.
 
-## Examples
+## Test status
 
-- `01_Basic/BasicTransmitter` and `01_Basic/BasicReceiver`: simple text messaging.
-- `02_Advanced/AdvancedTransmitter` and `02_Advanced/AdvancedReceiver`: packet inspection, ACK matching, and retry demonstration.
+The Basic and Advanced example pairs have been run successfully on two Arduino UNO boards with SX1278 modules. Tests confirmed DATA reception, CRC validation, automatic ACK reception, broadcast behavior, session-ID handling and retransmission behavior. A retry occurred during testing and the corresponding ACK was subsequently received.
 
-See [examples/README.md](examples/README.md) for details.
-
-## Current test status
-
-The Basic and Advanced example pairs have been run successfully on two Arduino UNO boards with SX1278 modules. The tests confirmed DATA reception, CRC validation, automatic ACK reception, broadcast behavior, session-ID handling, and retransmission behavior. A retry was observed during testing and the corresponding ACK was subsequently received.
-
-ESP8266 and ESP32 compatibility remains to be verified on physical hardware. Long-duration reliability and performance testing are also still pending.
+**Not yet verified:** ESP8266 and ESP32 hardware compatibility, long-duration reliability and performance testing.
 
 ## License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
+This project is distributed under the [MIT License](LICENSE).
 
 ## Author
 
 Designed and programmed by **Mostafa Mir Mousavi**.
 
-- GitHub: https://github.com/admin3314
-- YouTube: https://youtube.com/@viramedar
-- Telegram: https://t.me/viramedar
+- GitHub: [@admin3314](https://github.com/admin3314)
+- YouTube: [ViraMedar](https://youtube.com/@viramedar)
+- Telegram: [@viramedar](https://t.me/viramedar)
+
+---
+
+<p align="center">
+  <sub>ViraMedar · Vira_LLP 1.0.0 · LoRa Link Protocol</sub>
+</p>
