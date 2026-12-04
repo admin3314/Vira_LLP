@@ -59,7 +59,8 @@ void loop() {
     }
 
     if (lora.available() && lora.receive(packet)) {
-        if (packet.type == LLP_ACK &&
+        if (waitingForACK &&
+            packet.type == LLP_ACK &&
             packet.source == RECEIVER_ID &&
             packet.length == 5 &&
             packet.data[0] == (uint8_t)sentSessionID &&
