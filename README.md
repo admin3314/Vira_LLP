@@ -994,8 +994,8 @@ See the [LICENSE](LICENSE) file for details.
 **Developed by Mostafa MirMousavi**
 
 - GitHub: [@admin3314](https://github.com/admin3314)
-- YouTube: [ViraMedar](https://youtube.com/@viramedar)
-- Telegram: [@viramedar](https://t.me/viramedar)
+- YouTube: [@ViraMedar](https://youtube.com/@viramedar)
+- Telegram: [viramedar](https://t.me/viramedar)
 - Email: [aloneroot@gmail.com](mailto:aloneroot@gmail.com)
 
 ---
