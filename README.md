@@ -729,7 +729,7 @@ The packet is transmitted with its original packet ID and session ID.
 
 Returns `false` if no packet is stored or the radio transmission fails.
 
-**Implementation note:** In the current source, all outgoing packet types use the same retry buffer. Internally generated ACK packets also pass through `send()`, so they can replace the previously stored packet. Broadcast packets are stored there as well. Applications that depend on retransmitting a specific DATA packet should account for this behavior.
+**Implementation note:** The retry buffer stores outgoing unicast packets. Broadcast packets and internally generated ACK packets are excluded from the retry buffer. Calling `resendLastPacket()` retransmits the last stored unicast packet using its original packet ID and session ID.
 
 ---
 
