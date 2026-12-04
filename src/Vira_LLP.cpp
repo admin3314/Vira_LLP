@@ -34,11 +34,16 @@ uint8_t dio0
 
 
 
-bool ViraLLP::begin(
-    uint8_t id,
-    long frequency
-)
+bool ViraLLP::begin(uint8_t id, long frequency)
 {
+    if (id == VIRA_BROADCAST) {
+        return false;
+    }
+
+    if (frequency < 137000000L || frequency > 525000000L) {
+        return false;
+    }
+
     deviceID = id;
 
     packetCounter = 0;
@@ -49,8 +54,9 @@ bool ViraLLP::begin(
     lastSourceID = VIRA_BROADCAST;
     lastPacketType = 0;
 
-    if (!radio.begin(frequency))
-    return false;
+    if (!radio.begin(frequency)) {
+        return false;
+    }
 
     uint32_t seed =
         ((uint32_t)micros() << 16) ^
@@ -58,8 +64,9 @@ bool ViraLLP::begin(
         (uint32_t)millis() ^
         ((uint32_t)deviceID << 24);
 
-    if (seed == 0)
+    if (seed == 0) {
         seed = 0xA5C31F27UL;
+    }
 
     seed ^= seed << 13;
     seed ^= seed >> 17;
@@ -67,17 +74,12 @@ bool ViraLLP::begin(
 
     sessionID = seed;
 
-    if (sessionID == 0)
+    if (sessionID == 0) {
         sessionID = 0xA5C31F27UL;
+    }
 
     return true;
 }
-
-
-
-
-
-
 
 
 bool ViraLLP::send(
